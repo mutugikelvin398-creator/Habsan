@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="https://ui-avatars.com/api/?name=H&size=512&background=22c55e&color=0f172a&bold=true">
+<title>Habsan App | Tunasaidia Biashara Yako Kukua</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:white;padding-bottom:80px}
+header{padding:16px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#0f172a}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:46px;height:46px;background:#22c55e;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;color:#0f172a}
+.name{font-size:24px;font-weight:bold}
+.name small{display:block;font-size:11px;color:#94a3b8;font-weight:normal}
+.install{background:white;color:#0f172a;border:0;padding:10px 16px;border-radius:25px;font-weight:bold}
+.hero{padding:55px 6%;text-align:center}
+.hero h1{font-size:40px;margin-bottom:14px}
+.hero span{color:#22c55e}
+.hero p{color:#cbd5e1;line-height:1.6;margin-bottom:26px}
+.btn{background:#22c55e;color:white;padding:14px 26px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block}
+.services{padding:35px 6%}
+.services h2{text-align:center;margin-bottom:24px}
+.card{background:#1e293b;padding:24px;border-radius:18px;margin-bottom:16px}
+.card h3{margin-bottom:8px}
+.card p{color:#cbd5e1;line-height:1.6}
+.price{color:#22c55e;font-size:22px;font-weight:bold;margin:14px 0}
+.order{color:#22c55e;font-weight:bold;text-decoration:none}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex;justify-content:space-around;padding:14px}
+.bottom a{color:white;text-decoration:none;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><div class="logo">H</div><div class="name">HABSAN<small>Business Helper</small></div></div>
+<button class="install" onclick="installApp()">⬇ App</button>
+</header>
+<section class="hero">
+<h1>Tunasaidia <span>Biashara Yako</span> Kukua</h1>
+<p>Kutangaza, ushauri na website za biashara, kwa bei nafuu.</p>
+<a class="btn" href="https://wa.me/254762085886">Chat on WhatsApp</a>
+</section>
+<section class="services" id="services">
+<h2>Huduma na Bei</h2>
+<div class="card"><h3>📣 Kutangaza Biashara</h3><p>WhatsApp, Facebook na TikTok marketing kwa wiki moja.</p><div class="price">KSh 500</div><a class="order" href="https://wa.me/254762085886?text=Nataka%20Kutangaza%20Biashara">Agiza WhatsApp →</a></div>
+<div class="card"><h3>💡 Ushauri wa Biashara</h3><p>Mpango wa kukuza mauzo na kupata wateja wapya.</p><div class="price">KSh 300</div><a class="order" href="https://wa.me/254762085886?text=Nataka%20Ushauri%20wa%20Biashara">Agiza WhatsApp →</a></div>
+<div class="card"><h3>📱 Website ya Biashara</h3><p>Website kama hii, na WhatsApp button ya wateja.</p><div class="price">KSh 1,500</div><a class="order" href="https://wa.me/254762085886?text=Nataka%20Website%20ya%20Biashara">Agiza WhatsApp →</a></div>
+<div class="card"><h3>🎨 Poster ya Biashara</h3><p>Poster kali ya kutangaza bidhaa au huduma yako.</p><div class="price">KSh 200</div><a class="order" href="https://wa.me/254762085886?text=Nataka%20Poster">Agiza WhatsApp →</a></div>
+</section>
+<nav class="bottom">
+<a href="#">🏠<br>Home</a>
+<a href="#services">🛠<br>Huduma</a>
+<a href="https://wa.me/254762085886">💬<br>WhatsApp</a>
+</nav>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt()}else{alert("Press ⋮ juu kulia kwa browser, then Install app / Add to Home screen")}}
+</script>
+</body>
+</html>
